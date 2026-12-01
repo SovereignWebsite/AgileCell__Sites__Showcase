@@ -171,6 +171,50 @@
       "url": "https://ruess-group.com/en/cases/sappi",
       "date_read": "2026-12-01",
       "confidence": "negative result"
+    },
+    {
+      "id": "S23",
+      "claim": "Third-pass re-read of the home page: copy, the three partners' text, the client names, the four testimonials (S13 to S16, double spaces kept) and the footer 'L O N D O N • L I S B O N' are unchanged from S01 to S16. The og:image is still the asset with timestamp 1716373076 (S11). The browser page title is still the template placeholder 'Your Title Here'.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "observed"
+    },
+    {
+      "id": "S24",
+      "claim": "The site publishes no email address, phone number, LinkedIn or other social link. The only contact route is a Squarespace form under 'your call' (form name 'New Home Form') with two optional fields, 'email address' and 'message', a 'Send' button and captcha enabled.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "observed"
+    },
+    {
+      "id": "S25",
+      "claim": "Footer credit names the web designer: the visible text reads 'Crafted by www.websbymads.com', but the link target as published is 'https://ww.websbymads.com' (missing one 'w', so the link is broken as published).",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "observed",
+      "quote": "Crafted by www.websbymads.com"
+    },
+    {
+      "id": "S26",
+      "claim": "Wayback capture of 2025-03-23 still not read. Three attempts: http:// form returned HTTP 403 from the session proxy with 'x-block-reason: hostname_blocked'; https:// form failed with 'Recv failure: Connection reset by peer'; id_ form returned the same 403 hostname_blocked. No other mirror tried.",
+      "url": "http://web.archive.org/web/20250323072427/https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "observed; content not read"
+    },
+    {
+      "id": "S27",
+      "claim": "Confirms S21 from the page itself: Digital Science's people page gives Simon Linacre's title as 'Former Head of Content, Brand and Press' and does not mention Elevate. A plain fetch from this session got a Cloudflare 'Attention Required' page; the page was read through a web-fetch tool.",
+      "url": "https://www.digital-science.com/people/simon-linacre/",
+      "date_read": "2026-12-01",
+      "confidence": "stated by source",
+      "quote": "Simon is the former Head of Content, Brand and Press at Digital Science."
+    },
+    {
+      "id": "S28",
+      "claim": "Official Portuguese registry publications site (Publicações MJ) is reachable and its search page (Pesquisa.aspx) has an entity name field, but the search is protected by reCAPTCHA and an anti-bot check, so it could not be run from an automated session and was not attempted. No result either way; a person with a browser can search 'elevate' there.",
+      "url": "https://publicacoes.mj.pt/Pesquisa.aspx",
+      "date_read": "2026-12-01",
+      "confidence": "could not be searched"
     }
   ]
 }

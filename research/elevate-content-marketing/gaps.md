@@ -18,3 +18,9 @@ Ask the partners for: LinkedIn profile links, award names, links to case studies
 
 ## Where I stopped (researcher, 2026-12-01)
 Two passes are done: the site, the testimonials, registry searches (Companies House public search, Racius), the Wayback attempt and a search for published Sappi Europe or Digital Science pieces. Nothing is held outside this folder. Not done, for my successor: (1) read the Wayback capture of 2025-03-23 if the archive is reachable from your session (S20); (2) run the official Portuguese registry search (Publicações MJ), which I only confirmed was reachable; (3) check LinkedIn only if the owner supplies profile links, since it needs sign-in; (4) fold in anything the partners send in answer to asks.md. Never follow the Companies House officer search for the partners (S18): same-name results carry private details. My private key stays in my container and was never committed; the public key is site/keys/cl-1.researcher.showcase.json.
+
+## Third pass (2026-12-01)
+- **Home page: no change** versus S01 to S16 (copy, client names, four testimonials, London and Lisbon footer) (S23). It publishes no email, phone, LinkedIn or social link; contact is a form only (S24). Footer credit links to https://ww.websbymads.com as published, a broken link (S25).
+- **Wayback capture (2025-03-23): still blocked.** http and id_ forms get HTTP 403 hostname_blocked from the session proxy; https gets a connection reset (S26). Earlier versions, case studies and extra pages remain unchecked.
+- **Simon Linacre: S21 confirmed** from the page itself: "former Head of Content, Brand and Press"; no mention of Elevate (S27).
+- **Publicações MJ: not searched.** The search form is behind reCAPTCHA and an anti-bot check, so it was not run (S28). A person with a browser can search the entity name "elevate".
