@@ -1,0 +1,134 @@
+{
+  "subject": "Elevate Content Marketing",
+  "read_on": "2026-12-01",
+  "method": "Public pages fetched without login; web search for the people and agency history.",
+  "facts": [
+    {
+      "id": "S01",
+      "claim": "Company name is styled 'elevate_'; locations London and Lisbon (footer: 'LONDON • LISBON').",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "stated by source",
+      "quote": "L O N D O N  •  L I S B O N"
+    },
+    {
+      "id": "S02",
+      "claim": "Self-description: a content marketing offer built on three promises: elevate your team, your content, your brand.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "stated by source",
+      "quote": "Because content marketing counts when you want to tell a story that sticks."
+    },
+    {
+      "id": "S03",
+      "claim": "Self-description of offer: agile, proven expertise and award-winning creative capability to elevate the team a client already has.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "stated by source",
+      "quote": "We bring agile, proven expertise and award-winning creative capability – to elevate the team you already have in place."
+    },
+    {
+      "id": "S04",
+      "claim": "Vision: elevate is the culmination of the careers of three senior content marketers; positions itself against opaque big-agency costs.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "stated by source",
+      "quote": "elevate is the culmination of the careers of three senior content marketers with the experience, awards, agency backgrounds (and agency stories)"
+    },
+    {
+      "id": "S05",
+      "claim": "David Roberts and Chris Parker teamed up 15 years ago (as of the page text, undated) as Editor in Chief and Creative Director at John Brown Media; the site names Virgin Atlantic, Swarovski, EE and Ronnie Scott's as clients of that work.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "the company's own claim; no independent source found",
+      "quote": "David Roberts and Chris Parker first teamed up 15 years ago as Editor in Chief and Creative Director at John Brown Media, creating commercially effective B2B and B2C multi-platform content for clients from Virgin Atlantic and Swarovski to EE and Ronnie Scott's."
+    },
+    {
+      "id": "S06",
+      "claim": "Later careers of Roberts and Parker: the site says they were responsible for teams and projects for the World Economic Forum, John Lewis & Partners, Amazon Web Services and Walmart. Their employer(s) at the time are not named.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "the company's own claim; no independent source found",
+      "quote": "they have been responsible for teams and projects providing high-quality, high-performing content for the likes of the World Economic Forum, John Lewis & Partners, Amazon Web Services and Walmart."
+    },
+    {
+      "id": "S07",
+      "claim": "Georgia Gallone first worked with David five years ago (undated) heading a global team of writers, photographers and SEO specialists making content for Unilever across more than 10 countries.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "the company's own claim; no independent source found",
+      "quote": "headed up a global team of writers, photographers and SEO specialists creating hard-working content for Unilever across more than 10 countries around the world."
+    },
+    {
+      "id": "S08",
+      "claim": "Gallone's earlier digital marketing, SEO and analytics work, per the site, was 'for the likes of' Exos, Universal Music, The Times and RX Global (relationship type not stated).",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "the company's own claim; no independent source found",
+      "quote": "she honed her digital marketing, SEO and analytics skills for the likes of Exos, Universal Music, The Times and RX Global."
+    },
+    {
+      "id": "S09",
+      "claim": "The three partners draw on an on-demand pool of writers, illustrators, video makers and motion graphic designers.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "stated by source",
+      "quote": "a rich, on-demand pool of superb writers, illustrators, video makers and motion graphic designers"
+    },
+    {
+      "id": "S10",
+      "claim": "The site is a one-page Squarespace site. Its blog is empty template content (placeholder 'Blog Post Title Four', author 'Danielle Madden', dated 5/8/24); sitemap lists only /blog, four placeholder posts and /home (lastmod 2024-05-08 to 2024-05-26).",
+      "url": "https://elevatecontentmarketing.com/blog",
+      "date_read": "2026-12-01",
+      "confidence": "observed",
+      "quote": "Blog Post Title Four (Copy) (Copy) (Copy) / It all begins with an idea."
+    },
+    {
+      "id": "S11",
+      "claim": "Home page social-share image was uploaded on or about 22 May 2024 (Squarespace asset timestamp 1716373076 in the og:image URL). Indicates when the site was last built, not when the company started.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "inferred from a URL timestamp: weak"
+    },
+    {
+      "id": "S12",
+      "claim": "Wikipedia: John Brown Media was formed in 1987 by John Brown (formerly of Virgin Books), launched with Viz and HotAir, Virgin Atlantic's inflight title; bought by Dentsu Aegis Network in 2015. This is about the agency, not about Elevate's partners.",
+      "url": "https://en.wikipedia.org/wiki/John_Brown_Media",
+      "date_read": "2026-12-01",
+      "confidence": "secondary source (Wikipedia); background only",
+      "quote": "launched with two magazines: the adult comic magazine Viz ... and HotAir, Virgin Atlantic's inflight title."
+    },
+    {
+      "id": "S13",
+      "claim": "Testimonial on the home page ('their words') from Kirsty Hector, Manager Corporate Office, Sappi Europe.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "verbatim, as published (double spaces kept)",
+      "quote": "Elevate are wonderful at all aspects of forward-thinking communications. The small but mighty trio have the ability to pull together the relevant experts to build communications with stand-out, while simultaneously becoming an extension of your team and truly understanding your business."
+    },
+    {
+      "id": "S14",
+      "claim": "Testimonial on the home page ('their words') from Simon Linacre, Head of Content, Brand & Press at Digital Science.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "verbatim, as published (double spaces kept)",
+      "quote": "Working with Elevate was a great experience for Digital Science. They helped us get to the core of the issues  and how we present ourselves holistically, as well as helping to uncover wider questions that were key to our marketing strategy as a whole. Their expertise, flexibility and thoughtful facilitation of discussions were second to none."
+    },
+    {
+      "id": "S15",
+      "claim": "Testimonial on the home page ('their words') from Conor Evers, Head of Marketing Operations, Sappi Europe.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "verbatim, as published (double spaces kept)",
+      "quote": "Working with Elevate as our content marketing partner brings our team important benefits. David, Chris and Georgia really know what they’re talking about and are great at executing a hard-working creative vision. They are also quick to learn about new parts of the business and never shy away from pursuing the best job possible."
+    },
+    {
+      "id": "S16",
+      "claim": "Testimonial on the home page ('their words') from Ariadna Gironès Mata, Performer, Choreographer, Artist.",
+      "url": "https://elevatecontentmarketing.com/",
+      "date_read": "2026-12-01",
+      "confidence": "verbatim, as published (double spaces kept)",
+      "quote": "I am so grateful for all the amazing work  you have done for us."
+    }
+  ]
+}
