@@ -129,6 +129,48 @@
       "date_read": "2026-12-01",
       "confidence": "verbatim, as published (double spaces kept)",
       "quote": "I am so grateful for all the amazing work  you have done for us."
+    },
+    {
+      "id": "S17",
+      "claim": "Companies House public search for 'elevate content marketing' (and 'elevate content') returned many 'Elevate ...' companies, none of which can be tied to this business: results show only name, number, status and registered address, with no mention of the three partners or of content marketing in London/Lisbon. Examples seen include ELEVATE CONTENT STUDIO LTD (14796951, dissolved 9 Apr 2024, Plymouth) and ELEVATE STUDIO CONTENT HOUSE LTD (17047219, incorporated 23 Feb 2026, Wigan). Neither is claimed to be Elevate.",
+      "url": "https://find-and-update.company-information.service.gov.uk/search/companies?q=elevate+content+marketing",
+      "date_read": "2026-12-01",
+      "confidence": "observed; no match established"
+    },
+    {
+      "id": "S18",
+      "claim": "Companies House officer search for 'Georgia Gallone' returned more than one person of that name; identity with Elevate's partner cannot be established from public data, and results carry personal addresses and birth details. Not followed up and not recorded.",
+      "url": "https://find-and-update.company-information.service.gov.uk/search/officers?q=Georgia+Gallone",
+      "date_read": "2026-12-01",
+      "confidence": "deliberately not used"
+    },
+    {
+      "id": "S19",
+      "claim": "Portuguese commercial search (Racius, public search page) for 'elevate content marketing' returned 'Não existem resultados' (no results). Not conclusive: Racius is not the official registry, and the official Publicações MJ site was reachable but its search was not run.",
+      "url": "https://www.racius.com/pesquisa/?q=elevate+content+marketing",
+      "date_read": "2026-12-01",
+      "confidence": "observed; inconclusive"
+    },
+    {
+      "id": "S20",
+      "claim": "Wayback Machine availability API reports a capture of elevatecontentmarketing.com at 2025-03-23 07:24:27 UTC. The capture itself, the CDX index and archive.ph could not be opened from this environment (blocked by egress policy / no connection), so earlier versions of the site were NOT read.",
+      "url": "http://archive.org/wayback/available?url=elevatecontentmarketing.com",
+      "date_read": "2026-12-01",
+      "confidence": "observed; content not read"
+    },
+    {
+      "id": "S21",
+      "claim": "Digital Science's own people page describes Simon Linacre as FORMER Head of Content, Brand and Press at Digital Science; the Elevate testimonial gives his title as current ('Head of Content, Brand & Press'). The testimonial may predate his move. Date of the testimonial is not stated on the Elevate site.",
+      "url": "https://www.digital-science.com/people/simon-linacre/",
+      "date_read": "2026-12-01",
+      "confidence": "as reported by a search summary of this page; not re-fetched"
+    },
+    {
+      "id": "S22",
+      "claim": "Search for a Sappi Europe or Digital Science publication credited to Elevate or the partners found none. Other agencies are credited on Sappi Europe work (Ruess Group, Bright8, Sunday); these are not Elevate and are not evidence either way.",
+      "url": "https://ruess-group.com/en/cases/sappi",
+      "date_read": "2026-12-01",
+      "confidence": "negative result"
     }
   ]
 }

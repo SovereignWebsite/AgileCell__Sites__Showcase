@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-01: researcher second pass on Elevate: registry, archive and published-work checks, plus asks.md (no entity or published piece found; Wayback blocked).
 - 2026-12-01: Researcher briefed for a second pass (Companies House site, archived site versions, published Sappi or Digital Science work, asks.md); E8 added: a "what we'd need from you" page for the meeting.
 - 2026-12-01: E1 blocked: attaching SovereignWebsite/Site__Company__Elevate-Content-Marketing for push was refused in this session; waiting for Dinis to approve it.
 - 2026-12-01: Read Elevate's current site (elevatecontentmarketing.com); plan and timeline sent to Dinis; asked when the meeting is.

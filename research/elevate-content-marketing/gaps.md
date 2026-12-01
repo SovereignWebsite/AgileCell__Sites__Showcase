@@ -10,3 +10,8 @@
 
 ## Suggested asks for the owner
 Ask the partners for: LinkedIn profile links, award names, links to case studies they may publicly share, any video or reel with its licence, and the founding date.
+
+## Second pass (2026-12-01)
+- **Legal entity (resolved: not found).** Companies House public search shows no company that can be tied to Elevate (S17). The officer search is ambiguous and carries personal details, so it was not used (S18). Racius (Portugal) found nothing (S19), but is not the official registry. Next: ask the partners for the registered name and number.
+- **Earlier versions of the site: not reached.** The Wayback API says a 2025-03-23 capture exists (S20), but its content, the CDX index and archive.ph are blocked from this environment. Someone with normal web access could open http://web.archive.org/web/20250323072427/https://elevatecontentmarketing.com/ and check for case studies.
+- **Sappi Europe / Digital Science publications credited to Elevate: none found** (S22). Simon Linacre is described by Digital Science as a former Head of Content, Brand and Press (S21), so the testimonial may be older than its title suggests.
