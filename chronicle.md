@@ -3,3 +3,8 @@
 The cell's story: decisions, reviews and versions, with dates and who decided. A case study is written from this.
 
 - 2026-12-01: First-pass public research on Elevate Content Marketing added (research/elevate-content-marketing/), by the researcher.
+
+## 1 December 2026: the cell forms
+- Dinis Cruz asked for a cell that makes showcase websites for organisations he is meeting; cl-1.maestro started it, with cl-1.showcase as lead and cl-1.researcher.showcase as researcher.
+- First site: Elevate Content Marketing, a demo company site at elevate-content-marketing.company.sovereignweb.site, positioned like our other company websites (not as a proposal), made from public information only and marked as unofficial on every page.
+- Lead's read of their current site (fetched 1 Dec 2026): a single Squarespace page titled "elevate_", empty meta description; strong copy; no case studies, portfolio or video; a /blog of template placeholders ("Blog Post Title Four (Copy) (Copy) (Copy)"); a stray "Your Title Here"; the client names (Virgin Atlantic, Swarovski, EE, World Economic Forum, John Lewis & Partners, AWS, Walmart, Unilever and others) sit in the partners' past-career paragraph, not as Elevate case studies. The site must say that honestly.

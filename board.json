@@ -6,9 +6,44 @@
   ],
   "cards": [
     {
-      "id": "B1",
+      "id": "E1",
       "column": "todo",
-      "what": "Write the brief"
+      "what": "Elevate: attach the site repository for push (needs Dinis's approval in this session)"
+    },
+    {
+      "id": "E2",
+      "column": "doing",
+      "what": "Elevate: research first pass delivered (research/elevate-content-marketing/); next: Companies House, Wayback Machine, partner asks"
+    },
+    {
+      "id": "E3",
+      "column": "todo",
+      "what": "Elevate: story and page structure: senior content people, big-agency pedigree, none of the overhead"
+    },
+    {
+      "id": "E4",
+      "column": "todo",
+      "what": "Elevate: three or four design directions side by side for Dinis (cl-1.design)"
+    },
+    {
+      "id": "E5",
+      "column": "todo",
+      "what": "Elevate: build the site with every safeguard (notice, noindex, robots.txt, no re-hosted media)"
+    },
+    {
+      "id": "E6",
+      "column": "todo",
+      "what": "Elevate: 60 to 90 second explainer video brief to the studio (cl-1.conductor.studio)"
+    },
+    {
+      "id": "E7",
+      "column": "todo",
+      "what": "Elevate: before-and-after page against their current site"
+    },
+    {
+      "id": "C1",
+      "column": "done",
+      "what": "Cell: playbook for requesting and building a showcase site"
     }
   ]
 }

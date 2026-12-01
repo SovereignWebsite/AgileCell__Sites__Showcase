@@ -1,9 +1,44 @@
 {
   "backlog": [
     {
-      "id": "B1",
-      "what": "Write the brief: what the video says, for whom, and how long",
+      "id": "E1",
+      "what": "Elevate: attach the site repository for push (needs Dinis's approval in this session)",
       "status": "todo"
+    },
+    {
+      "id": "E2",
+      "what": "Elevate: research first pass delivered (research/elevate-content-marketing/); next: Companies House, Wayback Machine, partner asks",
+      "status": "doing"
+    },
+    {
+      "id": "E3",
+      "what": "Elevate: story and page structure: senior content people, big-agency pedigree, none of the overhead",
+      "status": "todo"
+    },
+    {
+      "id": "E4",
+      "what": "Elevate: three or four design directions side by side for Dinis (cl-1.design)",
+      "status": "todo"
+    },
+    {
+      "id": "E5",
+      "what": "Elevate: build the site with every safeguard (notice, noindex, robots.txt, no re-hosted media)",
+      "status": "todo"
+    },
+    {
+      "id": "E6",
+      "what": "Elevate: 60 to 90 second explainer video brief to the studio (cl-1.conductor.studio)",
+      "status": "todo"
+    },
+    {
+      "id": "E7",
+      "what": "Elevate: before-and-after page against their current site",
+      "status": "todo"
+    },
+    {
+      "id": "C1",
+      "what": "Cell: playbook for requesting and building a showcase site",
+      "status": "done"
     }
   ]
 }
