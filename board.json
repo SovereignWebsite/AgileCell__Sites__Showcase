@@ -8,7 +8,7 @@
     {
       "id": "E1",
       "column": "todo",
-      "what": "Elevate: attach the site repository for push (refused again on account B, 1 Dec 03:20 UTC; needs Dinis). Drafts meanwhile in site/preview/"
+      "what": "Elevate: push to the site repository. add_repo (push) and git push both refused by this session's permission check (13:25 UTC), after Dinis's go at 13:20 UTC; needs Dinis to allow it in b.showcase's session"
     },
     {
       "id": "E2",
@@ -22,13 +22,13 @@
     },
     {
       "id": "E4",
-      "column": "doing",
-      "what": "Elevate: four design directions side by side, waiting for Dinis to pick (/preview/elevate-content-marketing/directions/)"
+      "column": "done",
+      "what": "Elevate: four designs built into the Elevate site itself with 'Choose a design' (A Editorial default, B Two cities, C Lean studio, D People first), Dinis 13:20 UTC; ready, not pushed"
     },
     {
       "id": "E5",
-      "column": "todo",
-      "what": "Elevate: build the site with every safeguard (notice, noindex, robots.txt, no re-hosted media)"
+      "column": "doing",
+      "what": "Elevate: the site with every safeguard, built and checked locally (bundle: research/elevate-content-marketing/elevate-site-dev.bundle); waiting on push"
     },
     {
       "id": "E6",
