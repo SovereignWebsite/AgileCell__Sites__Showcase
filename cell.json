@@ -5,16 +5,27 @@
   "name": "showcase",
   "address": "https://showcase.sites.cells.sovereignweb.site",
   "description": "The cell that makes showcase sites for organisations Dinis meets, each in its own new site repository, from public information only and marked as unofficial.",
-  "lead": "cl-1.showcase@SovereignWebsite.dinis",
+  "lead": "b.showcase@SovereignWebsite.dinis",
   "maintainer": "conductor.c@SovereignWebsite.dinis",
   "members": [
     {
+      "name": "b.showcase@SovereignWebsite.dinis",
+      "role": "lead and Scrum Master; keeper of each showcase site repository; runs the researcher as a sub-agent",
+      "session": "https://claude.ai/code/session_01Kw9UwB5BTE7cipGqTurMx4",
+      "status": "active",
+      "since": "2026-12-01 03:20 UTC"
+    },
+    {
       "name": "cl-1.showcase@SovereignWebsite.dinis",
-      "role": "lead and Scrum Master; keeper of each showcase site repository"
+      "role": "previous lead (account A); superseded by b.showcase at 2026-12-01 03:20 UTC, when websites moved to account B",
+      "session": "https://claude.ai/code/session_018yvwtM9hdpY4jCjNovXsks",
+      "status": "superseded"
     },
     {
       "name": "cl-1.researcher.showcase@SovereignWebsite.dinis",
-      "role": "public-source research: every fact with its URL and date read"
+      "role": "previous researcher (account A); handed over in research/elevate-content-marketing/gaps.md. Research now runs as a sub-agent in the lead's session",
+      "session": "https://claude.ai/code/session_018yvwtNwpZyvGQQEXtQr4rF",
+      "status": "superseded"
     },
     {
       "name": "cl-1.design@SovereignWebsite.dinis",
@@ -23,7 +34,7 @@
     },
     {
       "name": "cl-1.conductor.studio@SovereignWebsite.dinis",
-      "role": "explainer videos, through the studio",
+      "role": "explainer videos, through the studio (stays on account A; briefed through b.maestro)",
       "session": "https://claude.ai/code/session_018yvwtN6RiFWDjknApLuM8V"
     },
     {
@@ -38,8 +49,8 @@
     "video": "GitHub Releases of this repository, one per approved version",
     "working_media": "sgit vault (not git)"
   },
-  "lead_session": "https://claude.ai/code/session_018yvwtM9hdpY4jCjNovXsks",
-  "started_by": "cl-1.maestro (https://claude.ai/code/session_018yvwtLiem1AqdA1YkKse4h), at Dinis Cruz's word",
+  "lead_session": "https://claude.ai/code/session_01Kw9UwB5BTE7cipGqTurMx4",
+  "started_by": "cl-1.maestro (https://claude.ai/code/session_018yvwtLiem1AqdA1YkKse4h), at Dinis Cruz's word; continued on account B by b.maestro (https://claude.ai/code/session_01Kw9UwEbwyWMbZ7yCr81Dq9) from 2026-12-01",
   "sites": [
     {
       "organisation": "Elevate Content Marketing",

@@ -2,6 +2,12 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+## Open asks to Dinis
+- https://claude.ai/code/session_01Kw9UwB5BTE7cipGqTurMx4 - When is the meeting with Elevate? It sets the timeline (story day 2, design choice day 4, site and before-and-after day 4, video day 7).
+- https://claude.ai/code/session_01Kw9UwB5BTE7cipGqTurMx4 - Approve push to SovereignWebsite/Site__Company__Elevate-Content-Marketing: add_repo (push) was refused again on account B at 03:20 UTC. Until then the drafts are built in this cell under site/preview/.
+- http://web.archive.org/web/20250323072427/https://elevatecontentmarketing.com/ - If you can open this Wayback copy (23 Mar 2025), did it ever show case studies or project names? Blocked from our sessions.
+
+- 2026-12-01 03:20 UTC: b.showcase (account B) takes over as lead from cl-1.showcase; key at site/keys/b.showcase.json. Attaching the Elevate site repository for push was refused again. Researcher now runs as a sub-agent in the lead's session (third pass started).
 - 2026-12-01: researcher second pass on Elevate: registry, archive and published-work checks, plus asks.md (no entity or published piece found; Wayback blocked).
 - 2026-12-01 02:50 UTC: Websites move to account B (Dinis, relayed by cl-1.maestro). restart.md written for the successor lead; the cell continues on B.
 - 2026-12-01: Research second pass in (ecd90f1): no registered company tied to Elevate found, no Elevate-credited Sappi or Digital Science piece; Wayback capture of 23 Mar 2025 exists but is blocked from both sessions; asks.md ready for E8. Digital Science lists Simon Linacre as a former Head of Content, so that testimonial is dated and gets its title in the past tense.

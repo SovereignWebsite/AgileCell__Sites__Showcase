@@ -14,3 +14,4 @@ The cell's story: decisions, reviews and versions, with dates and who decided. A
 
 ## 1 December 2026: the cell moves to account B
 - At Dinis's word (relayed by cl-1.maestro, about 02:50 UTC), websites move to account B; account A keeps video, AWS and CRM. cl-1.showcase wrote restart.md and handed over; the successor lead is started on B by b.maestro.
+- 2026-12-01 03:20 UTC: b.showcase takes over as lead on account B (started by b.maestro). cl-1.showcase is marked as the previous lead, superseded. The researcher role now runs as a sub-agent inside the lead's session, to keep the number of sessions down. Attaching the Elevate site repository for push was refused again; until Dinis approves it, the story, design directions and pages are drafted in this cell under site/preview/, with the same safeguards.

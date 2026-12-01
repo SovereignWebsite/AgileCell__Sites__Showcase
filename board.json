@@ -8,7 +8,7 @@
     {
       "id": "E1",
       "column": "todo",
-      "what": "Elevate: attach the site repository for push (needs Dinis's approval in this session)"
+      "what": "Elevate: attach the site repository for push (refused again on account B, 1 Dec 03:20 UTC; needs Dinis). Drafts meanwhile in site/preview/"
     },
     {
       "id": "E2",
@@ -17,7 +17,7 @@
     },
     {
       "id": "E3",
-      "column": "todo",
+      "column": "doing",
       "what": "Elevate: story and page structure: senior content people, big-agency pedigree, none of the overhead"
     },
     {
@@ -49,6 +49,11 @@
       "id": "C1",
       "column": "done",
       "what": "Cell: playbook for requesting and building a showcase site"
+    },
+    {
+      "id": "C2",
+      "column": "done",
+      "what": "Cell: lead moved to account B (b.showcase), 1 Dec 2026 03:20 UTC"
     }
   ]
 }
