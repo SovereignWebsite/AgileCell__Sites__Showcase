@@ -7,7 +7,7 @@
     },
     {
       "id": "E2",
-      "what": "Elevate: research first pass delivered (research/elevate-content-marketing/); next: Companies House, Wayback Machine, partner asks",
+      "what": "Elevate: research second pass (Companies House site, archived versions, Sappi/Digital Science pieces, asks.md)",
       "status": "doing"
     },
     {
@@ -33,6 +33,11 @@
     {
       "id": "E7",
       "what": "Elevate: before-and-after page against their current site",
+      "status": "todo"
+    },
+    {
+      "id": "E8",
+      "what": "Elevate: 'what we'd need from you' page for the meeting (from the researcher's asks: LinkedIn links, awards, shareable case studies, video and licence, founding date, testimonial consent)",
       "status": "todo"
     },
     {

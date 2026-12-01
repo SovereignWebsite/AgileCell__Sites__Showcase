@@ -13,7 +13,7 @@
     {
       "id": "E2",
       "column": "doing",
-      "what": "Elevate: research first pass delivered (research/elevate-content-marketing/); next: Companies House, Wayback Machine, partner asks"
+      "what": "Elevate: research second pass (Companies House site, archived versions, Sappi/Digital Science pieces, asks.md)"
     },
     {
       "id": "E3",
@@ -39,6 +39,11 @@
       "id": "E7",
       "column": "todo",
       "what": "Elevate: before-and-after page against their current site"
+    },
+    {
+      "id": "E8",
+      "column": "todo",
+      "what": "Elevate: 'what we'd need from you' page for the meeting (from the researcher's asks: LinkedIn links, awards, shareable case studies, video and licence, founding date, testimonial consent)"
     },
     {
       "id": "C1",
