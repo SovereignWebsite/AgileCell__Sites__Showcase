@@ -11,3 +11,6 @@ The cell's story: decisions, reviews and versions, with dates and who decided. A
 
 - 2026-12-01: Second-pass research on Elevate (registry search, archive attempt, published-work search) and asks.md added, by the researcher.
 - Research, two passes (1 Dec 2026, cl-1.researcher.showcase): nothing independent ties the partners to the client names, so the site will present them only as the partners' own account of their careers. The researcher chose not to follow a same-name officer search that returned personal addresses and birth details; the lead agrees, and it stays out.
+
+## 1 December 2026: the cell moves to account B
+- At Dinis's word (relayed by cl-1.maestro, about 02:50 UTC), websites move to account B; account A keeps video, AWS and CRM. cl-1.showcase wrote restart.md and handed over; the successor lead is started on B by b.maestro.
