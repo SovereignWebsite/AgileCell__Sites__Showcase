@@ -1,0 +1,291 @@
+From d410fdbe3e8b5b88d23d178b982d184c7839558c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:23:58 +0000
+Subject: [PATCH 2/3] Follow the publish-designs-live rule: guidance page
+ withdrawn, generator out of build/, policy page as the template made it
+
+The rule (SovereignWebsite__IaC board/workflow/2026-12-01__publish-designs-live.md) keeps
+policy/ and build/ changes for Dinis's word, and guidance goes through b.feedback's shared
+component when it lands.
+
+Agent: b.showcase@SovereignWebsite.dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB5BTE7cipGqTurMx4
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ README.md                            |  2 +-
+ site/about/index.html                |  2 +-
+ site/assets/guidance.js              | 36 ---------------
+ site/assets/site.css                 |  4 --
+ site/guidance/index.html             | 66 ----------------------------
+ site/index.html                      |  2 +-
+ site/policy/index.html               |  9 ----
+ site/sources/index.html              |  2 +-
+ build/site.py => tools/build-site.py | 25 +++--------
+ 9 files changed, 9 insertions(+), 139 deletions(-)
+ delete mode 100644 site/assets/guidance.js
+ delete mode 100644 site/guidance/index.html
+ rename build/site.py => tools/build-site.py (88%)
+
+diff --git a/README.md b/README.md
+index 56467b7..35ec5e6 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ elevate-content-marketing.company.sovereignweb.site: A proof of concept for Elevate Content Marketing, made from its public site, elevatecontentmarketing.com, to show what its own sovereign website could look like. Not its official website.
+ 
+ ## How it is built
+-- `python3 build/site.py` writes the home, sources and about pages from `site/data/facts.json` (every fact with its URL and the date read), and adds noindex and the unofficial notice to the template's pages.
++- `python3 tools/build-site.py` writes the home, sources and about pages from `site/data/facts.json` (every fact with its URL and the date read), and adds noindex and the unofficial notice to the template's pages.
+ - Four designs of the same site (A Editorial, the default; B Two cities; C Lean studio; D People first), picked with "Choose a design" or `?design=a|b|c|d`. The choice is kept only in the visitor's browser.
+ - Safeguards: the notice on every page, noindex on every page, `robots.txt` disallows everything (lifted only on Dinis's word), public information only, no logos or re-hosted files, no cookies or tracking.
+ - Keeper: b.showcase@SovereignWebsite.dinis, lead of AgileCell__Sites__Showcase.
+diff --git a/site/about/index.html b/site/about/index.html
+index 8647152..89f9b04 100644
+--- a/site/about/index.html
++++ b/site/about/index.html
+@@ -37,7 +37,7 @@
+ </aside>
+ <header class="site-head">
+ <a class="brand" href="/">Elevate Content Marketing</a>
+-<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a><a href="/guidance/">Guidance</a></nav>
++<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a></nav>
+ </header>
+ <main id="main">
+ 
+diff --git a/site/assets/guidance.js b/site/assets/guidance.js
+deleted file mode 100644
+index 0723e8a..0000000
+--- a/site/assets/guidance.js
++++ /dev/null
+@@ -1,36 +0,0 @@
+-// Guidance for the site's owner (Dinis), signed in this browser. No server, no cookies: an ECDSA P-256 key is made
+-// here and kept in this browser's IndexedDB (not extractable). The note is signed, and a GitHub issue on this site's
+-// repository opens with the note, the signature and the public key. A note counts as the owner's guidance only once
+-// that public key is registered as his (site/keys/owner.json), on his word in an agent's session.
+-(function () {
+-  var REPO = 'https://github.com/SovereignWebsite/Site__Company__Elevate-Content-Marketing/issues/new';
+-  function db() { return new Promise(function (ok, no) { var r = indexedDB.open('elevate-guidance', 1);
+-    r.onupgradeneeded = function () { r.result.createObjectStore('k'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; }); }
+-  function get(d) { return new Promise(function (ok, no) { var r = d.transaction('k').objectStore('k').get('key'); r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; }); }
+-  function put(d, v) { return new Promise(function (ok, no) { var t = d.transaction('k', 'readwrite'); t.objectStore('k').put(v, 'key'); t.oncomplete = function () { ok(); }; t.onerror = function () { no(t.error); }; }); }
+-  function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
+-  async function key() {
+-    var d = await db(), k = await get(d);
+-    if (!k) { k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']); await put(d, k); }
+-    var spki = await crypto.subtle.exportKey('spki', k.publicKey);
+-    var fp = b64(await crypto.subtle.digest('SHA-256', spki)).slice(0, 16);
+-    return { k: k, pub: b64(spki), fp: fp };
+-  }
+-  document.addEventListener('DOMContentLoaded', async function () {
+-    var form = document.getElementById('guide'), out = document.getElementById('fp');
+-    if (!form) return;
+-    var me;
+-    try { me = await key(); out.textContent = 'sha256:' + me.fp; }
+-    catch (e) { out.textContent = 'not available in this browser (private window?)'; form.querySelector('button').disabled = true; return; }
+-    form.addEventListener('submit', async function (ev) {
+-      ev.preventDefault();
+-      var note = form.note.value.trim(); if (!note) return;
+-      var page = form.page.value, when = new Date().toISOString();
+-      var text = 'page: ' + page + '\nwhen: ' + when + '\n\n' + note;
+-      var sig = b64(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, me.k.privateKey, new TextEncoder().encode(text)));
+-      var body = text + '\n\n---\nsigned (ECDSA P-256, SHA-256) over the text above this line\nkey: sha256:' + me.fp + '\npublic key (SPKI, base64): ' + me.pub + '\nsignature (base64): ' + sig;
+-      var u = REPO + '?labels=guidance&title=' + encodeURIComponent('Guidance: ' + note.slice(0, 60)) + '&body=' + encodeURIComponent(body);
+-      window.open(u, '_blank', 'noopener');
+-    });
+-  });
+-})();
+diff --git a/site/assets/site.css b/site/assets/site.css
+index ef5f99c..0667109 100644
+--- a/site/assets/site.css
++++ b/site/assets/site.css
+@@ -109,7 +109,3 @@ html[data-design="d"] .hero-in{text-align:center}html[data-design="d"] .hero h1,
+ html[data-design="d"] .actions{justify-content:center}
+ html[data-design="d"] .btn,html[data-design="d"] .btn-ghost{border-radius:999px}
+ html[data-design="d"] .person{box-shadow:0 6px 24px rgba(0,0,0,.06);border:none}
+-.guide{display:grid;gap:.4rem;max-width:40rem}
+-.guide label{font:600 .95rem/1.4 system-ui,sans-serif;margin-top:.6rem}
+-.guide input,.guide textarea{font:16px/1.5 system-ui,sans-serif;padding:.6rem .7rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--fg)}
+-.guide button{justify-self:start;margin-top:1rem;border:0;cursor:pointer}
+diff --git a/site/guidance/index.html b/site/guidance/index.html
+deleted file mode 100644
+index edd1448..0000000
+--- a/site/guidance/index.html
++++ /dev/null
+@@ -1,66 +0,0 @@
+-<!doctype html>
+-<html lang="en-GB" data-design="a">
+-<head>
+-<meta charset="utf-8">
+-<meta name="viewport" content="width=device-width, initial-scale=1">
+-<meta name="robots" content="noindex, nofollow">
+-<title>Guidance: Elevate Content Marketing (unofficial showcase)</title>
+-<meta name="description" content="For the owner of this showcase: send guidance on the site, signed with a key kept in your browser.">
+-<meta property="og:type" content="website">
+-<meta property="og:site_name" content="Elevate Content Marketing (showcase, unofficial)">
+-<meta property="og:locale" content="en_GB">
+-<meta property="og:url" content="https://elevate-content-marketing.company.sovereignweb.site/guidance/">
+-<meta property="og:title" content="Guidance: Elevate Content Marketing (unofficial showcase)">
+-<meta property="og:description" content="For the owner of this showcase: send guidance on the site, signed with a key kept in your browser.">
+-<meta property="og:image" content="https://elevate-content-marketing.company.sovereignweb.site/assets/share/card-1200x630.jpg">
+-<meta property="og:image:type" content="image/jpeg">
+-<meta property="og:image:width" content="1200">
+-<meta property="og:image:height" content="630">
+-<meta property="og:image:alt" content="Elevate Content Marketing, unofficial showcase site">
+-<meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="Guidance: Elevate Content Marketing (unofficial showcase)">
+-<meta name="twitter:description" content="For the owner of this showcase: send guidance on the site, signed with a key kept in your browser.">
+-<meta name="twitter:image" content="https://elevate-content-marketing.company.sovereignweb.site/assets/share/card-1200x630.jpg">
+-<link rel="canonical" href="https://elevate-content-marketing.company.sovereignweb.site/guidance/">
+-<link rel="stylesheet" href="/assets/notice.css">
+-<link rel="stylesheet" href="/assets/site.css">
+-<script src="/assets/design.js"></script>
+-<script src="/assets/guidance.js"></script>
+-</head>
+-<body>
+-<a class="skip" href="#main">Skip to content</a>
+-<aside class="notice" aria-label="About this website">
+-<div class="notice-in">
+-<span class="notice-tag">Showcase</span>
+-<p><strong>Not the official website of Elevate Content Marketing.</strong> Made by Sovereign Website from public information.</p>
+-<a class="notice-link" href="https://www.elevatecontentmarketing.com/">Visit their real site</a>
+-</div>
+-</aside>
+-<header class="site-head">
+-<a class="brand" href="/">Elevate Content Marketing</a>
+-<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a><a href="/guidance/">Guidance</a></nav>
+-</header>
+-<main id="main">
+-
+-<section class="block">
+-<h1 class="block-title">Guidance</h1>
+-<p class="block-lede">For Dinis, who owns this showcase: say what to change, here on the site. Your note is signed with a key made and kept in this browser, then opens as a GitHub issue on this site's repository for the agents that build it.</p>
+-<form id="guide" class="guide">
+-<label for="page">Which page or design</label>
+-<input id="page" name="page" value="home, design A" autocomplete="off">
+-<label for="note">Your guidance</label>
+-<textarea id="note" name="note" rows="7" required></textarea>
+-<button class="btn" type="submit">Sign and send</button>
+-</form>
+-<p class="fine">This browser's key: <code id="fp">making one...</code>. A note counts as the owner's guidance only once this key is registered as yours, on your word in an agent's session. Nothing is stored on a server and no cookie is set; the key stays in this browser.</p>
+-</section>
+-</main>
+-<footer class="site-foot">
+-<div class="foot-notice">
+-<p><strong>This is a showcase, not Elevate's website.</strong> Sovereign Website made it from public information only, to show what Elevate's own sovereign website could look like. Every fact links to its public source and the date it was read. Elevate has not reviewed or endorsed it. Their real site is <a href="https://www.elevatecontentmarketing.com/">elevatecontentmarketing.com</a>.</p>
+-<p><a href="/about/">About this showcase</a> · <a href="/sources/">Sources</a> · <a href="/policy/">How this site is governed</a> · <a href="/start/">Start here</a> · <a href="/agents/">Use with your AI</a></p>
+-</div>
+-<nav class="switch" aria-label="Choose a design"><span class="switch-label">Choose a design</span><a href="?design=a" data-pick="a">A<span class="switch-name"> Editorial</span></a><a href="?design=b" data-pick="b">B<span class="switch-name"> Two cities</span></a><a href="?design=c" data-pick="c">C<span class="switch-name"> Lean studio</span></a><a href="?design=d" data-pick="d">D<span class="switch-name"> People first</span></a></nav>
+-</footer>
+-</body>
+-</html>
+diff --git a/site/index.html b/site/index.html
+index d30ab67..3b4ebaa 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -37,7 +37,7 @@
+ </aside>
+ <header class="site-head">
+ <a class="brand" href="/">Elevate Content Marketing</a>
+-<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a><a href="/guidance/">Guidance</a></nav>
++<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a></nav>
+ </header>
+ <main id="main">
+ 
+diff --git a/site/policy/index.html b/site/policy/index.html
+index ea5447d..268a00c 100644
+--- a/site/policy/index.html
++++ b/site/policy/index.html
+@@ -3,7 +3,6 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<meta name="robots" content="noindex, nofollow">
+ <title>How this site is governed: Elevate Content Marketing</title>
+ <meta name="description" content="The Agent Behaviour Policy for this site: which agents may work on it, what they may change, and what is checked before anything is published.">
+ <meta property="og:type" content="website">
+@@ -23,17 +22,9 @@
+ <meta name="twitter:image" content="https://elevate-content-marketing.company.sovereignweb.site/assets/share/card-1200x630.jpg">
+ <link rel="canonical" href="https://elevate-content-marketing.company.sovereignweb.site/policy/">
+ <link rel="stylesheet" href="/policy/policy.css">
+-<link rel="stylesheet" href="/assets/notice.css">
+ </head>
+ <body>
+ <a class="skip" href="#main">Skip to content</a>
+-<aside class="notice" aria-label="About this website">
+-<div class="notice-in">
+-<span class="notice-tag">Showcase</span>
+-<p><strong>Not the official website of Elevate Content Marketing.</strong> Made by Sovereign Website from public information.</p>
+-<a class="notice-link" href="https://www.elevatecontentmarketing.com/">Visit their real site</a>
+-</div>
+-</aside>
+ <header class="top">
+   <a class="name" href="/">Elevate Content Marketing</a>
+ </header>
+diff --git a/site/sources/index.html b/site/sources/index.html
+index 86acd8d..f0c1754 100644
+--- a/site/sources/index.html
++++ b/site/sources/index.html
+@@ -37,7 +37,7 @@
+ </aside>
+ <header class="site-head">
+ <a class="brand" href="/">Elevate Content Marketing</a>
+-<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a><a href="/guidance/">Guidance</a></nav>
++<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a></nav>
+ </header>
+ <main id="main">
+ 
+diff --git a/build/site.py b/tools/build-site.py
+similarity index 88%
+rename from build/site.py
+rename to tools/build-site.py
+index eda4459..be1f3b9 100644
+--- a/build/site.py
++++ b/tools/build-site.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """Builds the Elevate Content Marketing showcase pages from site/data/facts.json.
+-Run from the repository root:  python3 build/site.py
++Run from the repository root:  python3 tools/build-site.py
+ Writes site/index.html, site/sources/index.html, site/about/index.html, and adds noindex and the
+ unofficial notice to the template's own pages. Every fact on the site comes from facts.json.
+ """
+@@ -60,7 +60,7 @@ SWITCH = '<nav class="switch" aria-label="Choose a design"><span class="switch-l
+     f'<a href="?design={k}" data-pick="{k}">{k.upper()}<span class="switch-name"> {e(n)}</span></a>' for k, n in DESIGNS) + '</nav>'
+ 
+ def shell(path, title, desc, main):
+-    nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in [('/#partners', 'Partners'), ('/#pedigree', 'Pedigree'), ('/#clients', 'Clients'), ('/#how', 'How we work'), ('/sources/', 'Sources'), ('/guidance/', 'Guidance')])
++    nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in [('/#partners', 'Partners'), ('/#pedigree', 'Pedigree'), ('/#clients', 'Clients'), ('/#how', 'How we work'), ('/sources/', 'Sources')])
+     return f'''{head(path, title, desc)}
+ <body>
+ <a class="skip" href="#main">Skip to content</a>
+@@ -192,24 +192,9 @@ open('site/about/index.html', 'w').write(shell('/about/', 'About this showcase:
+ </section>'''))
+ 
+ 
+-os.makedirs('site/guidance', exist_ok=True)
+-g = shell('/guidance/', 'Guidance: Elevate Content Marketing (unofficial showcase)', 'For the owner of this showcase: send guidance on the site, signed with a key kept in your browser.', f'''
+-<section class="block">
+-<h1 class="block-title">Guidance</h1>
+-<p class="block-lede">For Dinis, who owns this showcase: say what to change, here on the site. Your note is signed with a key made and kept in this browser, then opens as a GitHub issue on this site's repository for the agents that build it.</p>
+-<form id="guide" class="guide">
+-<label for="page">Which page or design</label>
+-<input id="page" name="page" value="home, design A" autocomplete="off">
+-<label for="note">Your guidance</label>
+-<textarea id="note" name="note" rows="7" required></textarea>
+-<button class="btn" type="submit">Sign and send</button>
+-</form>
+-<p class="fine">This browser's key: <code id="fp">making one...</code>. A note counts as the owner's guidance only once this key is registered as yours, on your word in an agent's session. Nothing is stored on a server and no cookie is set; the key stays in this browser.</p>
+-</section>''')
+-open('site/guidance/index.html', 'w').write(g.replace('<script src="/assets/design.js"></script>', '<script src="/assets/design.js"></script>\n<script src="/assets/guidance.js"></script>'))
+-
+-# The template's own pages: noindex and the notice, added once.
+-for p in ['site/start/index.html', 'site/agents/index.html', 'site/admin/index.html', 'site/policy/index.html']:
++
++# policy/ is left as the template made it: changes there need Dinis's word (publish-designs-live rule, 1 Dec 2026).
++for p in ['site/start/index.html', 'site/agents/index.html', 'site/admin/index.html']:
+     s = open(p).read()
+     if 'name="robots"' not in s:
+         s = s.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">', 1)
+-- 
+2.43.0
+

@@ -1,0 +1,229 @@
+From 5ef627986faa918c46f0bcadf1a651dea66fe7e6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:22:35 +0000
+Subject: [PATCH 1/3] Guidance page: the owner sends signed guidance from the
+ site
+
+A key is made and kept in the browser (IndexedDB, not extractable); the note is signed
+(ECDSA P-256) and opens as a prefilled GitHub issue on this repository. No server, no cookies.
+
+Agent: b.showcase@SovereignWebsite.dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB5BTE7cipGqTurMx4
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ build/site.py            | 19 +++++++++++-
+ site/about/index.html    |  2 +-
+ site/assets/guidance.js  | 36 ++++++++++++++++++++++
+ site/assets/site.css     |  4 +++
+ site/guidance/index.html | 66 ++++++++++++++++++++++++++++++++++++++++
+ site/index.html          |  2 +-
+ site/sources/index.html  |  2 +-
+ 7 files changed, 127 insertions(+), 4 deletions(-)
+ create mode 100644 site/assets/guidance.js
+ create mode 100644 site/guidance/index.html
+
+diff --git a/build/site.py b/build/site.py
+index 462d82e..eda4459 100644
+--- a/build/site.py
++++ b/build/site.py
+@@ -60,7 +60,7 @@ SWITCH = '<nav class="switch" aria-label="Choose a design"><span class="switch-l
+     f'<a href="?design={k}" data-pick="{k}">{k.upper()}<span class="switch-name"> {e(n)}</span></a>' for k, n in DESIGNS) + '</nav>'
+ 
+ def shell(path, title, desc, main):
+-    nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in [('/#partners', 'Partners'), ('/#pedigree', 'Pedigree'), ('/#clients', 'Clients'), ('/#how', 'How we work'), ('/sources/', 'Sources')])
++    nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in [('/#partners', 'Partners'), ('/#pedigree', 'Pedigree'), ('/#clients', 'Clients'), ('/#how', 'How we work'), ('/sources/', 'Sources'), ('/guidance/', 'Guidance')])
+     return f'''{head(path, title, desc)}
+ <body>
+ <a class="skip" href="#main">Skip to content</a>
+@@ -191,6 +191,23 @@ open('site/about/index.html', 'w').write(shell('/about/', 'About this showcase:
+ <p>If you are Elevate and want something changed or taken down, tell the person who shared this link with you and it will be done.</p>
+ </section>'''))
+ 
++
++os.makedirs('site/guidance', exist_ok=True)
++g = shell('/guidance/', 'Guidance: Elevate Content Marketing (unofficial showcase)', 'For the owner of this showcase: send guidance on the site, signed with a key kept in your browser.', f'''
++<section class="block">
++<h1 class="block-title">Guidance</h1>
++<p class="block-lede">For Dinis, who owns this showcase: say what to change, here on the site. Your note is signed with a key made and kept in this browser, then opens as a GitHub issue on this site's repository for the agents that build it.</p>
++<form id="guide" class="guide">
++<label for="page">Which page or design</label>
++<input id="page" name="page" value="home, design A" autocomplete="off">
++<label for="note">Your guidance</label>
++<textarea id="note" name="note" rows="7" required></textarea>
++<button class="btn" type="submit">Sign and send</button>
++</form>
++<p class="fine">This browser's key: <code id="fp">making one...</code>. A note counts as the owner's guidance only once this key is registered as yours, on your word in an agent's session. Nothing is stored on a server and no cookie is set; the key stays in this browser.</p>
++</section>''')
++open('site/guidance/index.html', 'w').write(g.replace('<script src="/assets/design.js"></script>', '<script src="/assets/design.js"></script>\n<script src="/assets/guidance.js"></script>'))
++
+ # The template's own pages: noindex and the notice, added once.
+ for p in ['site/start/index.html', 'site/agents/index.html', 'site/admin/index.html', 'site/policy/index.html']:
+     s = open(p).read()
+diff --git a/site/about/index.html b/site/about/index.html
+index 89f9b04..8647152 100644
+--- a/site/about/index.html
++++ b/site/about/index.html
+@@ -37,7 +37,7 @@
+ </aside>
+ <header class="site-head">
+ <a class="brand" href="/">Elevate Content Marketing</a>
+-<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a></nav>
++<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a><a href="/guidance/">Guidance</a></nav>
+ </header>
+ <main id="main">
+ 
+diff --git a/site/assets/guidance.js b/site/assets/guidance.js
+new file mode 100644
+index 0000000..0723e8a
+--- /dev/null
++++ b/site/assets/guidance.js
+@@ -0,0 +1,36 @@
++// Guidance for the site's owner (Dinis), signed in this browser. No server, no cookies: an ECDSA P-256 key is made
++// here and kept in this browser's IndexedDB (not extractable). The note is signed, and a GitHub issue on this site's
++// repository opens with the note, the signature and the public key. A note counts as the owner's guidance only once
++// that public key is registered as his (site/keys/owner.json), on his word in an agent's session.
++(function () {
++  var REPO = 'https://github.com/SovereignWebsite/Site__Company__Elevate-Content-Marketing/issues/new';
++  function db() { return new Promise(function (ok, no) { var r = indexedDB.open('elevate-guidance', 1);
++    r.onupgradeneeded = function () { r.result.createObjectStore('k'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; }); }
++  function get(d) { return new Promise(function (ok, no) { var r = d.transaction('k').objectStore('k').get('key'); r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; }); }
++  function put(d, v) { return new Promise(function (ok, no) { var t = d.transaction('k', 'readwrite'); t.objectStore('k').put(v, 'key'); t.oncomplete = function () { ok(); }; t.onerror = function () { no(t.error); }; }); }
++  function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
++  async function key() {
++    var d = await db(), k = await get(d);
++    if (!k) { k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']); await put(d, k); }
++    var spki = await crypto.subtle.exportKey('spki', k.publicKey);
++    var fp = b64(await crypto.subtle.digest('SHA-256', spki)).slice(0, 16);
++    return { k: k, pub: b64(spki), fp: fp };
++  }
++  document.addEventListener('DOMContentLoaded', async function () {
++    var form = document.getElementById('guide'), out = document.getElementById('fp');
++    if (!form) return;
++    var me;
++    try { me = await key(); out.textContent = 'sha256:' + me.fp; }
++    catch (e) { out.textContent = 'not available in this browser (private window?)'; form.querySelector('button').disabled = true; return; }
++    form.addEventListener('submit', async function (ev) {
++      ev.preventDefault();
++      var note = form.note.value.trim(); if (!note) return;
++      var page = form.page.value, when = new Date().toISOString();
++      var text = 'page: ' + page + '\nwhen: ' + when + '\n\n' + note;
++      var sig = b64(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, me.k.privateKey, new TextEncoder().encode(text)));
++      var body = text + '\n\n---\nsigned (ECDSA P-256, SHA-256) over the text above this line\nkey: sha256:' + me.fp + '\npublic key (SPKI, base64): ' + me.pub + '\nsignature (base64): ' + sig;
++      var u = REPO + '?labels=guidance&title=' + encodeURIComponent('Guidance: ' + note.slice(0, 60)) + '&body=' + encodeURIComponent(body);
++      window.open(u, '_blank', 'noopener');
++    });
++  });
++})();
+diff --git a/site/assets/site.css b/site/assets/site.css
+index 0667109..ef5f99c 100644
+--- a/site/assets/site.css
++++ b/site/assets/site.css
+@@ -109,3 +109,7 @@ html[data-design="d"] .hero-in{text-align:center}html[data-design="d"] .hero h1,
+ html[data-design="d"] .actions{justify-content:center}
+ html[data-design="d"] .btn,html[data-design="d"] .btn-ghost{border-radius:999px}
+ html[data-design="d"] .person{box-shadow:0 6px 24px rgba(0,0,0,.06);border:none}
++.guide{display:grid;gap:.4rem;max-width:40rem}
++.guide label{font:600 .95rem/1.4 system-ui,sans-serif;margin-top:.6rem}
++.guide input,.guide textarea{font:16px/1.5 system-ui,sans-serif;padding:.6rem .7rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--fg)}
++.guide button{justify-self:start;margin-top:1rem;border:0;cursor:pointer}
+diff --git a/site/guidance/index.html b/site/guidance/index.html
+new file mode 100644
+index 0000000..edd1448
+--- /dev/null
++++ b/site/guidance/index.html
+@@ -0,0 +1,66 @@
++<!doctype html>
++<html lang="en-GB" data-design="a">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<meta name="robots" content="noindex, nofollow">
++<title>Guidance: Elevate Content Marketing (unofficial showcase)</title>
++<meta name="description" content="For the owner of this showcase: send guidance on the site, signed with a key kept in your browser.">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Elevate Content Marketing (showcase, unofficial)">
++<meta property="og:locale" content="en_GB">
++<meta property="og:url" content="https://elevate-content-marketing.company.sovereignweb.site/guidance/">
++<meta property="og:title" content="Guidance: Elevate Content Marketing (unofficial showcase)">
++<meta property="og:description" content="For the owner of this showcase: send guidance on the site, signed with a key kept in your browser.">
++<meta property="og:image" content="https://elevate-content-marketing.company.sovereignweb.site/assets/share/card-1200x630.jpg">
++<meta property="og:image:type" content="image/jpeg">
++<meta property="og:image:width" content="1200">
++<meta property="og:image:height" content="630">
++<meta property="og:image:alt" content="Elevate Content Marketing, unofficial showcase site">
++<meta name="twitter:card" content="summary_large_image">
++<meta name="twitter:title" content="Guidance: Elevate Content Marketing (unofficial showcase)">
++<meta name="twitter:description" content="For the owner of this showcase: send guidance on the site, signed with a key kept in your browser.">
++<meta name="twitter:image" content="https://elevate-content-marketing.company.sovereignweb.site/assets/share/card-1200x630.jpg">
++<link rel="canonical" href="https://elevate-content-marketing.company.sovereignweb.site/guidance/">
++<link rel="stylesheet" href="/assets/notice.css">
++<link rel="stylesheet" href="/assets/site.css">
++<script src="/assets/design.js"></script>
++<script src="/assets/guidance.js"></script>
++</head>
++<body>
++<a class="skip" href="#main">Skip to content</a>
++<aside class="notice" aria-label="About this website">
++<div class="notice-in">
++<span class="notice-tag">Showcase</span>
++<p><strong>Not the official website of Elevate Content Marketing.</strong> Made by Sovereign Website from public information.</p>
++<a class="notice-link" href="https://www.elevatecontentmarketing.com/">Visit their real site</a>
++</div>
++</aside>
++<header class="site-head">
++<a class="brand" href="/">Elevate Content Marketing</a>
++<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a><a href="/guidance/">Guidance</a></nav>
++</header>
++<main id="main">
++
++<section class="block">
++<h1 class="block-title">Guidance</h1>
++<p class="block-lede">For Dinis, who owns this showcase: say what to change, here on the site. Your note is signed with a key made and kept in this browser, then opens as a GitHub issue on this site's repository for the agents that build it.</p>
++<form id="guide" class="guide">
++<label for="page">Which page or design</label>
++<input id="page" name="page" value="home, design A" autocomplete="off">
++<label for="note">Your guidance</label>
++<textarea id="note" name="note" rows="7" required></textarea>
++<button class="btn" type="submit">Sign and send</button>
++</form>
++<p class="fine">This browser's key: <code id="fp">making one...</code>. A note counts as the owner's guidance only once this key is registered as yours, on your word in an agent's session. Nothing is stored on a server and no cookie is set; the key stays in this browser.</p>
++</section>
++</main>
++<footer class="site-foot">
++<div class="foot-notice">
++<p><strong>This is a showcase, not Elevate's website.</strong> Sovereign Website made it from public information only, to show what Elevate's own sovereign website could look like. Every fact links to its public source and the date it was read. Elevate has not reviewed or endorsed it. Their real site is <a href="https://www.elevatecontentmarketing.com/">elevatecontentmarketing.com</a>.</p>
++<p><a href="/about/">About this showcase</a> · <a href="/sources/">Sources</a> · <a href="/policy/">How this site is governed</a> · <a href="/start/">Start here</a> · <a href="/agents/">Use with your AI</a></p>
++</div>
++<nav class="switch" aria-label="Choose a design"><span class="switch-label">Choose a design</span><a href="?design=a" data-pick="a">A<span class="switch-name"> Editorial</span></a><a href="?design=b" data-pick="b">B<span class="switch-name"> Two cities</span></a><a href="?design=c" data-pick="c">C<span class="switch-name"> Lean studio</span></a><a href="?design=d" data-pick="d">D<span class="switch-name"> People first</span></a></nav>
++</footer>
++</body>
++</html>
+diff --git a/site/index.html b/site/index.html
+index 3b4ebaa..d30ab67 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -37,7 +37,7 @@
+ </aside>
+ <header class="site-head">
+ <a class="brand" href="/">Elevate Content Marketing</a>
+-<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a></nav>
++<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a><a href="/guidance/">Guidance</a></nav>
+ </header>
+ <main id="main">
+ 
+diff --git a/site/sources/index.html b/site/sources/index.html
+index f0c1754..86acd8d 100644
+--- a/site/sources/index.html
++++ b/site/sources/index.html
+@@ -37,7 +37,7 @@
+ </aside>
+ <header class="site-head">
+ <a class="brand" href="/">Elevate Content Marketing</a>
+-<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a></nav>
++<nav class="site-nav" aria-label="This site"><a href="/#partners">Partners</a><a href="/#pedigree">Pedigree</a><a href="/#clients">Clients</a><a href="/#how">How we work</a><a href="/sources/">Sources</a><a href="/guidance/">Guidance</a></nav>
+ </header>
+ <main id="main">
+ 
+-- 
+2.43.0
+
